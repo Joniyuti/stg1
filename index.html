@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>stg1 - Rust Wasm STG</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: #0b0f1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: sans-serif;
+      }
+      canvas {
+        width: min(100vw, calc(100vh * 9 / 16));
+        height: min(100vh, calc(100vw * 16 / 9));
+        aspect-ratio: 9 / 16;
+        background: #050811;
+        border: 1px solid #293548;
+        touch-action: none;
+      }
+    </style>
+  <link rel="modulepreload" href="/stg1/stg1-3c852d645cb151d1.js" crossorigin="anonymous" integrity="sha384-7f4YGq6gXIHkZc7CQAp3aSfMDIAwGcixS1yhu3eU5dB+iFOhSKOh4A1J/gZSA0o6"><link rel="preload" href="/stg1/stg1-b7ced0b2201032ac_bg.wasm" crossorigin="anonymous" integrity="sha384-TdF+mb+04gmprnlpUZsVsKQTYDsP+H6Tj8isd2+9TJfCX0U/47hoG7GgHUMgBEeB" as="fetch" type="application/wasm"></head>
+  <body>
+    <canvas id="game" width="540" height="960"></canvas>
+    
+<script type="module">
+import init, * as bindings from '/stg1/stg1-3c852d645cb151d1.js';
+
+window.wasmBindings = bindings;
+
+let wasm;
+try {
+
+    wasm = await init({ module_or_path: '/stg1/stg1-b7ced0b2201032ac_bg.wasm' });
+} catch (error) {
+    dispatchEvent(new CustomEvent("TrunkApplicationStartupFailed", {detail: {error}}));
+    throw error;
+}
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+  </body>
+</html>
